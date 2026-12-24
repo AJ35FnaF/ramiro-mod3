@@ -1,0 +1,18 @@
+{
+  "required": true,
+  "package": "dev.ramiro.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "AbstractClientPlayerMixin",
+    "PlayerInfoMixin",
+    "MinecraftMixin",
+    "LocalPlayerMixin",
+    "LivingEntityRenderStateMixin",
+    "LivingEntityRendererMixin",
+    "ModelMixin",
+    "ModelPartAccessor"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "id": "ramiro",
+  "version": "${version}",
+  "name": "Ramiro",
+  "description": "The Ramiro role: skin override and four abilities.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.ramiro.RamiroMod"],
+    "client": ["dev.ramiro.client.RamiroClient"]
+  },
+  "mixins": ["ramiro.mixins.json", { "config": "ramiro.client.mixins.json", "environment": "client" }],
+  "depends": { "fabricloader": ">=0.20.1", "minecraft": "~26.4.1", "java": ">=25", "fabric-api": "*" }
+}

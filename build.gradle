@@ -1,0 +1,50 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+version = project.mod_version
+group = 'dev.ramiro'
+base { archivesName = 'ramiro' }
+
+loom {
+    splitEnvironmentSourceSets()
+    mods {
+        ramiro {
+            sourceSet sourceSets.main
+            sourceSet sourceSets.client
+        }
+    }
+}
+
+dependencies {
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+// All assets live in one zip, so the repository stays under GitHub's 100-files-per-upload limit
+def pack = file('ramiro-resourcepack.zip')
+
+processResources {
+    def v = project.version
+    def out = layout.buildDirectory.dir('resources/main')
+    inputs.property 'version', v
+    inputs.file pack
+    from(zipTree(pack)) { include 'assets/**' }
+    filesMatching('fabric.mod.json') { expand 'version': v }
+    doLast {
+        if (!new File(out.get().asFile, 'assets/ramiro/textures/entity/ramiro_skin.png').exists())
+            throw new GradleException('ramiro_skin.png is missing from ramiro-resourcepack.zip')
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.compilerArgs += ['-Xmaxerrs', '500']   // show every error at once
+}
+
+tasks.register('resourcePack', Copy) {
+    from pack                                      // byte-identical copy: same SHA-1
+    into layout.buildDirectory.dir('libs')
+}
+tasks.named('build') { dependsOn 'resourcePack' }
