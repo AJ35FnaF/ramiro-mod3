@@ -1,6 +1,5 @@
 package dev.ramiro.client;
 
-import dev.ramiro.Ability;
 import dev.ramiro.AbilityBook;
 import dev.ramiro.Payloads;
 import dev.ramiro.RamiroMod;
@@ -104,7 +103,7 @@ public final class ClientState {
         possessPitch = pitch;
     }
 
-    static int missing(int id) {
+    public static int missing(int id) {
         Minecraft mc = Minecraft.getInstance();
         if (id == puppet && mc.options.getCameraType().isFirstPerson()) return -1; // do not block your own view
         return LIMBS.getOrDefault(id, 0);
